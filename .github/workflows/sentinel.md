@@ -2,6 +2,7 @@
 on:
   pull_request_target:
     types: [labeled]
+checkout: false
 labels: [security-review-needed]
 if: github.event.label.name == 'security-review-needed'
 description: "Sentinel: Review a pull request for security vulnerabilities"
@@ -21,7 +22,6 @@ tools:
     min-integrity: unapproved
   bash: ["cat", "date", "echo", "grep", "head", "ls", "pwd", "sort", "tail", "uniq", "wc"]
   cache-memory:
-  repo-memory:
   web-fetch:
 safe-outputs:
   create-pull-request-review-comment:
@@ -72,10 +72,8 @@ Follow the guidelines in [security-review-guidelines.md](../prompts/security-rev
 2. **Check code scanning alerts** — use the Code Security toolset to
    query existing CodeQL alerts for this repository. Cross-reference
    with the files changed in this PR.
-3. **Recall past context** — use repo-memory to check for known
-   security exceptions or suppressed findings for this package. Use
-   cache-memory to check if this PR author or package has had prior
-   security findings.
+3. **Recall past context** — use cache-memory to check if this PR author
+   or package has had prior security findings.
 
 ## Step 1 — Identify Changed Files
 
@@ -143,10 +141,6 @@ body confirming no security vulnerabilities were detected.
 
 ## Step 4 — Update Memory
 
-After posting, store useful context for future reviews:
-- **repo-memory**: save any package-specific security exceptions
-  (e.g., "identity package legitimately uses `child_process` for
-  Azure CLI credential").
-- **cache-memory**: save a brief summary of this review (PR number,
+After posting, save a brief summary of this review (PR number,
   package, findings with CWEs) so future runs can detect recurring
   vulnerability patterns.

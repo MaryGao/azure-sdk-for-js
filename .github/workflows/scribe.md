@@ -2,6 +2,7 @@
 on:
   pull_request_target:
     types: [labeled]
+checkout: false
 labels: [docs-review-needed]
 if: github.event.label.name == 'docs-review-needed'
 description: "Scribe: Review a pull request for documentation completeness and consistency"
@@ -15,7 +16,6 @@ tools:
     min-integrity: unapproved
   bash: ["cat", "date", "echo", "grep", "head", "ls", "pwd", "sort", "tail", "uniq", "wc"]
   cache-memory:
-  repo-memory:
 safe-outputs:
   create-pull-request-review-comment:
     max: 10

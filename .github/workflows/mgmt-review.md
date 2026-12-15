@@ -20,7 +20,6 @@ tools:
   bash: true
   edit:
   cache-memory:
-  repo-memory:
 safe-outputs:
   add-comment:
     max: 1

@@ -2,6 +2,7 @@
 on:
   pull_request_target:
     types: [labeled]
+checkout: false
 labels: [architecture-review-needed]
 if: github.event.label.name == 'architecture-review-needed'
 description: "Archie: Review a pull request for public API design issues"
@@ -15,7 +16,6 @@ tools:
     min-integrity: unapproved
   bash: ["cat", "date", "echo", "git:*", "grep", "head", "ls", "pwd", "sort", "tail", "uniq", "wc"]
   cache-memory:
-  repo-memory:
 safe-outputs:
   create-pull-request-review-comment:
     max: 10

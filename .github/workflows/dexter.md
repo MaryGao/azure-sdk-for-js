@@ -2,6 +2,7 @@
 on:
   pull_request_target:
     types: [labeled]
+checkout: false
 labels: [dependency-review-needed]
 if: github.event.label.name == 'dependency-review-needed'
 description: "Dexter: Audit dependency changes in a pull request"
@@ -16,7 +17,6 @@ tools:
     min-integrity: unapproved
   bash: ["cat", "date", "echo", "grep", "head", "ls", "pwd", "sort", "tail", "uniq", "wc"]
   cache-memory:
-  repo-memory:
   web-fetch:
 safe-outputs:
   create-pull-request-review-comment:
@@ -63,9 +63,8 @@ Follow the guidelines in [dependency-review-guidelines.md](../prompts/dependency
    checks are passing. Dependency issues often surface as build failures.
 2. **Check Dependabot alerts** — use the Dependabot toolset to see if
    any existing alerts relate to the dependencies being changed in this PR.
-3. **Recall past context** — use repo-memory to check for known
-   dependency exceptions or patterns for this package. Use cache-memory
-   to check if similar dependency changes were reviewed before.
+3. **Recall past context** — use cache-memory to check if similar
+   dependency changes were reviewed before.
 
 ## Step 2 — Identify Changed Dependency Files
 
@@ -125,9 +124,6 @@ body confirming dependency changes look good.
 
 ## Step 6 — Update Memory
 
-After posting, store useful context for future reviews:
-- **repo-memory**: save any package-specific dependency exceptions
-  discovered (e.g., "this package pins `ws` to 7.x for Node 14 compat").
-- **cache-memory**: save a brief summary of this review (PR number,
+After posting, save a brief summary of this review (PR number,
   packages, outcome, any new deps added) so future runs can detect
   repeat patterns or track dependency growth.

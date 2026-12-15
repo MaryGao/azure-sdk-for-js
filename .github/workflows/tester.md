@@ -2,6 +2,7 @@
 on:
   pull_request_target:
     types: [labeled]
+checkout: false
 labels: [test-review-needed]
 if: github.event.label.name == 'test-review-needed'
 description: "Tester: Review a pull request for test coverage and quality"
@@ -15,7 +16,6 @@ tools:
     min-integrity: unapproved
   bash: ["cat", "date", "echo", "grep", "head", "ls", "pwd", "sort", "tail", "uniq", "wc"]
   cache-memory:
-  repo-memory:
 safe-outputs:
   create-pull-request-review-comment:
     max: 10

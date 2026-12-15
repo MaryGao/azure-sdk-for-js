@@ -2,6 +2,7 @@
 on:
   pull_request_target:
     types: [labeled]
+checkout: false
 labels: [performance-review-needed]
 if: github.event.label.name == 'performance-review-needed'
 description: "Dash: Review a pull request for performance regressions"
@@ -15,7 +16,6 @@ tools:
     min-integrity: unapproved
   bash: true
   cache-memory:
-  repo-memory:
 safe-outputs:
   create-pull-request-review-comment:
     max: 10
